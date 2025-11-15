@@ -155,7 +155,7 @@ def create_module(project_name: str, module_name: str):
 def main():
 #    print_banner()
     parser = argparse.ArgumentParser(description="fastinit CLI - Gerador de projetos FastAPI")
-    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers = parser.add_subparsers(dest="command", required=False)
 
     new_parser = subparsers.add_parser("new", help="Criar novo projeto FastAPI")
     new_parser.add_argument("name", help="Nome do projeto")
@@ -174,7 +174,7 @@ def main():
     elif args.command == "g":
         if args.type == "module":
             create_module(args.project, args.name)
-    elif not args.command:
+    elif not args.command: # Se nenhum comando for fornecido, apenas exibe o banner
         print_banner()
 
 if __name__ == "__main__":
